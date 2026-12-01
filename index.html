@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Compare earlier AI readiness decisions with a December 31, 2030 target using course timelines. A simpler dashboard with copy and print summaries.">
+  <meta name="description" content="Review your earlier AI readiness recommendation, adjust your choices, and compare energy needs, cost, and timing before making your judgment.">
   <meta name="color-scheme" content="light">
   <title>Student Explorer | The 2030 Acceleration Challenge</title>
   <style>
@@ -180,49 +180,78 @@
 }
 @media print{.print-response{font-size:9pt;line-height:1.4}.print-response p{margin:4pt 0;overflow-wrap:anywhere}}
 </style>
+<style id="simplified-flow">
+/* Simplified flow using the existing course palette and controls. */
+.simple-brief{margin:20px 0 24px;display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.simple-brief h2{font-size:1.5rem}.simple-brief h3{margin-bottom:12px;line-height:1.35}
+.simple-brief p:not(.eyebrow){font-size:1rem}.new-development{border-left:1px solid var(--line);padding-left:28px}
+.earlier-review{padding:0;margin-bottom:26px}.earlier-review>summary{padding:20px 24px;cursor:pointer;color:var(--navy);font-weight:650;line-height:1.5}
+.earlier-review>summary small{display:block;font-size:.9rem;font-weight:400;color:var(--muted);margin:7px 0 0 18px}
+.earlier-content{padding:0 24px 24px;border-top:1px solid var(--line)}.earlier-content>.field-help{margin:18px 0}
+.baseline-grid{display:grid;grid-template-columns:1fr 1fr;gap:30px}.baseline-grid h3{font-size:1.1rem;margin:12px 0 18px}
+.revision-workspace{display:grid;grid-template-columns:minmax(0,1fr) 350px;gap:24px;align-items:start}
+.revised-editor{margin-bottom:0}.revised-editor h2{font-size:1.6rem}.revised-editor h3{font-size:1.15rem;margin:26px 0 14px}.editor-intro{font-size:1rem;color:var(--muted);margin-top:12px}
+.comparison-glance{position:sticky;top:18px;max-height:calc(100dvh - 36px);overflow:auto;margin-bottom:0;padding:22px}.comparison-glance h2{font-size:1.35rem}
+.comparison-table{width:100%;border-collapse:collapse;font-size:.9rem;table-layout:fixed;margin-top:18px}
+.comparison-table th,.comparison-table td{padding:13px 5px;border-bottom:1px solid var(--line);text-align:right;vertical-align:top;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+.comparison-table th:first-child{text-align:left;width:37%;font-weight:600}.comparison-table thead{color:var(--navy);font-size:.86rem}.comparison-table td{font-weight:600;color:var(--navy)}
+.comparison-table caption{text-align:left;font-size:.86rem;color:var(--muted);margin-bottom:10px}.comparison-note{font-size:.9rem;color:var(--muted);margin-top:17px}
+.timing-checks{margin-top:24px;border-left:3px solid var(--blue);background:var(--soft);padding:16px 18px;color:var(--navy);font-size:.94rem}.timing-checks p+p{margin-top:12px}
+.technology-row{grid-template-columns:minmax(0,1fr) 80px auto}.technology-row strong{font-size:1rem}.technology-row small,.technology-row label{font-size:.88rem}.technology-row .shared-link{display:inline-block;margin-top:5px;font-size:.88rem}
+.timing-label{display:inline-block;margin-top:7px;padding:3px 8px;border-radius:5px;background:var(--soft);color:var(--navy);font-size:.85rem}.timing-label.attention{background:var(--amber-soft);color:var(--amber)}
+.recommendation-options{grid-template-columns:repeat(3,minmax(0,1fr))}.recommendation-options .choice-card{padding:18px}.recommendation-options strong{font-size:1rem}.recommendation-options small{font-size:.9rem}
+.reason-label{margin-top:24px}.decision-group{border:0;margin:0;padding:22px 0 0}.decision-flow h2{font-size:1.5rem;line-height:1.35;max-width:900px}
+.field-label{font-size:.95rem}.field-help{font-size:.9rem}.technology-rows .empty-energy{font-size:.95rem}.input-table{font-size:.95rem}.input-table caption{font-size:.88rem}
+.calculation-details p{font-size:.94rem}.input-errors{margin:0 0 20px}.copy-feedback{margin-top:24px}.custom-technology h3{font-size:1.1rem}
+@media(max-width:980px){.revision-workspace{grid-template-columns:1fr}.comparison-glance{position:static;max-height:none;overflow:visible}.comparison-table{font-size:1rem;table-layout:auto}.comparison-table th:first-child{width:40%}.recommendation-options{grid-template-columns:1fr}}
+@media(max-width:700px){.simple-brief,.baseline-grid{grid-template-columns:1fr;gap:22px}.new-development{border-left:0;border-top:1px solid var(--line);padding:22px 0 0}.earlier-review>summary{padding:18px}.earlier-content{padding:0 18px 20px}.technology-row{grid-template-columns:minmax(0,1fr) 76px}.technology-row .remove-technology{grid-column:1/-1;justify-self:start}.comparison-glance{padding:18px}.comparison-table{font-size:.9rem}.hero .intro{font-size:1.08rem}.revised-editor .input-table th,.revised-editor .input-table td{padding:10px 5px}}
+</style>
 </head>
 <body>
-<a class="skip-link" href="#main">Skip to comparison</a>
-<div class="screen-only">
-  <div class="container">
-    <section class="hero" aria-labelledby="app-title">
-      <div><p class="eyebrow">THE BRIEF HAS CHANGED</p><h1 id="app-title">The 2030 Acceleration Challenge</h1><p class="target-date">The new target is December 31, 2030</p><p class="intro">How much AI readiness can you support—and how quickly?</p><p class="window-note">Compare your earlier choices with the four-year target.</p></div>
-      <div class="hero-actions"><button type="button" id="copy-summary">Copy summary of responses</button><button type="button" id="print-button" class="primary">Print / Save PDF</button><button type="button" id="reset-button">Reset this comparison</button></div>
+<a class="skip-link" href="#main">Skip to activity</a>
+<div class="screen-only"><div class="container">
+  <header class="hero" aria-labelledby="app-title">
+    <div><p class="eyebrow">THE BRIEF HAS CHANGED</p><h1 id="app-title">The 2030 Acceleration Challenge</h1><p class="intro">Given this new development, how would you change your earlier recommendation?</p></div>
+    <div class="hero-actions"><button type="button" id="copy-summary">Copy summary of responses</button><button type="button" id="print-button" class="primary">Print / Save PDF</button><button type="button" id="reset-button">Reset this comparison</button></div>
+  </header>
+  <main id="main">
+    <section class="project-bar setting-bar" aria-label="Assigned setting"><div><label class="field-label" for="scope">Your assigned setting</label><select id="scope"><option value="country">Country</option><option value="state">U.S. state</option></select></div><div><label class="field-label" for="location" id="location-label">Assigned country</label><select id="location"></select></div></section>
+    <div class="draft-line"><p id="save-status" role="status">Your comparison stays in this browser.</p></div>
+    <section class="story-card simple-brief" aria-labelledby="brief-title">
+      <div><p class="eyebrow">YOUR CHALLENGE</p><h2 id="brief-title">Reconsider your recommendation</h2><p>Leadership wants AI readiness supported by the end of 2030. Use a four-year planning window for this comparison. Review your earlier choices, make any changes, then decide what you would recommend.</p></div>
+      <div class="new-development"><h3>Would a small modular reactor change your advice?</h3><p><strong>For this simulation:</strong> a selected small modular reactor (SMR) design completes demonstration testing and receives U.S. Nuclear Regulatory Commission design certification.</p><p>The course estimate remains <strong>4–7 years</strong>. You can compare an SMR with other options; this hypothetical milestone does not establish that it will be ready within four years.</p></div>
     </section>
-    <main id="main">
-      <section class="project-bar setting-bar" aria-label="Assigned setting"><div><label class="field-label" for="scope">Your assigned setting</label><select id="scope"><option value="country">Country</option><option value="state">U.S. state</option></select></div><div><label class="field-label" for="location" id="location-label">Assigned country</label><select id="location"></select></div></section>
-      <div class="draft-line"><p id="save-status" role="status">Your comparison stays in this browser.</p></div>
-      <div class="challenge-story">
-          <section class="story-card" aria-labelledby="new-brief-title"><p class="eyebrow">THE BRIEF HAS CHANGED</p><h2 id="new-brief-title">Can readiness move faster?</h2><p>New leadership wants your recommended level of AI readiness supported by the end of 2030. Consider the energy, water, infrastructure, workforce, and public support needed to make that credible.</p><p>You can keep your direction, adjust the scale or pace, revisit the energy mix, or combine changes. Use your scenario and the tools for your assigned setting to decide.</p><p class="story-emphasis">Your role is to recommend a credible path for AI readiness in your assigned setting. Your evidence may show that the target needs more time.</p></section>
-          <section class="story-card" aria-labelledby="energy-update-title"><p class="eyebrow">A NEW OPTION ENTERS THE DISCUSSION</p><h2 id="energy-update-title">Would a small modular reactor change your advice?</h2><p><strong>For this simulation:</strong> a selected small modular reactor (SMR) design completes demonstration testing and receives U.S. Nuclear Regulatory Commission design certification.</p><p>A small modular reactor is a nuclear energy option. Consider whether this hypothetical milestone helps with the 2030 target, belongs in a later recommendation, or does not fit your energy mix.</p></section>
-        </div>
-      <p id="input-errors" class="input-errors" role="status" hidden></p>
-      <div class="comparison-dashboard">
-        <section class="explorer-panel comparison-panel" aria-labelledby="prior-title"><p class="eyebrow">YOUR EARLIER DECISIONS</p><h2 id="prior-title">Record your starting point</h2>
-          <h3>AI Readiness Combination of Levels</h3><div class="table-scroll" role="region" aria-label="Earlier AI levels" tabindex="0"><table class="input-table"><caption>Count of each AI level × MW each</caption><thead><tr><th scope="col">AI level</th><th scope="col">Count</th><th scope="col">MW each</th></tr></thead><tbody id="prior-ai"></tbody></table></div>
-          <h3>Earlier energy technologies</h3><label class="field-label" for="prior-picker">Add a technology from your earlier selection</label><select id="prior-picker" data-picker="prior"></select><div id="prior-energy" class="technology-rows"></div><div id="prior-custom-values" class="custom-editor-container"></div>
-          <div class="comparison-totals" id="prior-totals"></div>
-        </section>
-        <section class="explorer-panel comparison-panel" aria-labelledby="revised-title"><p class="eyebrow">WORK BACKWARD FROM 2030</p><h2 id="revised-title">Revise for the new target</h2>
-          <h3>AI Readiness Combination of Levels</h3><div class="table-scroll" role="region" aria-label="Revised AI levels" tabindex="0"><table class="input-table"><caption>Revised counts × MW each</caption><thead><tr><th scope="col">AI level</th><th scope="col">Count</th><th scope="col">MW each</th></tr></thead><tbody id="revised-ai"></tbody></table></div><button type="button" id="use-earlier-ai">Use earlier AI combination</button><p class="field-help" id="ai-timing"></p>
-          <h3>Energy options within four years</h3><p class="field-help">Known options outside the four-year window are marked. Enter a schedule for Tidal Basin or Oil/Petroleum to check its timing.</p><label class="field-label" for="revised-picker">Add a technology for the 2030 comparison</label><select id="revised-picker" data-picker="revised"></select><div id="revised-energy" class="technology-rows"></div><div id="revised-custom-values" class="custom-editor-container"></div>
-          <button type="button" id="use-earlier">Use earlier technologies that fit</button><p id="filter-status" class="field-help" role="status"></p>
-          <div class="comparison-totals" id="revised-totals"></div><p id="energy-timing" class="field-help"></p>
-        </section>
+    <details id="earlier-details" class="explorer-panel earlier-review">
+      <summary><span>Review your earlier recommendation</span><small id="earlier-overview">Enter your earlier choices here if you want a before-and-after comparison.</small></summary>
+      <div class="earlier-content"><p class="field-help">Use your earlier work as a reference. Other course apps do not transfer responses here automatically. These choices fill the revised version until you begin changing it.</p>
+        <div class="baseline-grid"><section aria-labelledby="prior-ai-title"><h3 id="prior-ai-title">Earlier AI readiness levels</h3><div class="table-scroll" role="region" aria-label="Earlier AI readiness levels" tabindex="0"><table class="input-table"><caption>Count × MW each; energy needed is calculated automatically.</caption><thead><tr><th scope="col">AI level</th><th scope="col">Count</th><th scope="col">MW each</th></tr></thead><tbody id="prior-ai"></tbody></table></div><p id="prior-legacy-total" class="field-help" hidden></p></section>
+        <section aria-labelledby="prior-energy-title"><h3 id="prior-energy-title">Earlier energy mix</h3><label class="field-label" for="prior-picker">Add an earlier energy technology</label><select id="prior-picker" data-picker="prior"></select><div id="prior-energy" class="technology-rows"></div><div id="prior-custom-values" class="custom-editor-container"></div></section></div>
+        <button type="button" id="use-earlier">Use earlier choices in the revised version</button><p id="copy-earlier-status" class="field-help" role="status"></p><p id="earlier-judgment" class="field-help" hidden></p>
       </div>
-      <p id="migration-note" hidden>Solar + Storage is available again. Review your earlier combined selections if needed.</p>
-      <div id="custom-editor-store" hidden><section class="custom-technology" id="custom-editor-tidal" hidden=""><h3>Tidal Basin</h3><p class="field-help">Enter per-unit estimates from your technology assessment. These values apply wherever this technology is selected.</p><div class="custom-fields"><div><label class="field-label" for="custom-tidal-mw">MW per unit<span class="sr-only"> for Tidal Basin</span></label><input id="custom-tidal-mw" type="number" min="0.01" max="1000000000" step="any" inputmode="decimal" data-number="custom" data-tech="tidal" data-key="mw" placeholder="Not entered"></div><div><label class="field-label" for="custom-tidal-cost">Cost per unit (million USD)<span class="sr-only"> for Tidal Basin</span></label><input id="custom-tidal-cost" type="number" min="0" max="1000000000" step="any" inputmode="decimal" data-number="custom" data-tech="tidal" data-key="cost" placeholder="Not entered"></div><div><label class="field-label" for="custom-tidal-years">Schedule (years)<span class="sr-only"> for Tidal Basin</span></label><input id="custom-tidal-years" type="number" min="0.01" max="100" step="any" inputmode="decimal" data-number="custom" data-tech="tidal" data-key="years" placeholder="Not entered"></div></div></section><section class="custom-technology" id="custom-editor-oil" hidden=""><h3>Oil/Petroleum</h3><p class="field-help">Oil/Petroleum: the packet lists a 22–87 MW reference range. The editable Thika historical example is 87 MW, $146 million, and about 20 months (1.67 years) from power purchase agreement to operation. This is a comparison benchmark, not a general cost or delivery promise; allow additional preparation time and fuel/maintenance costs.</p><button type="button" id="use-oil-example">Use packet example</button><p class="field-help">Enter per-unit estimates from your technology assessment. These values apply wherever this technology is selected.</p><div class="custom-fields"><div><label class="field-label" for="custom-oil-mw">MW per unit<span class="sr-only"> for Oil/Petroleum</span></label><input id="custom-oil-mw" type="number" min="0.01" max="1000000000" step="any" inputmode="decimal" data-number="custom" data-tech="oil" data-key="mw" placeholder="Not entered"></div><div><label class="field-label" for="custom-oil-cost">Cost per unit (million USD)<span class="sr-only"> for Oil/Petroleum</span></label><input id="custom-oil-cost" type="number" min="0" max="1000000000" step="any" inputmode="decimal" data-number="custom" data-tech="oil" data-key="cost" placeholder="Not entered"></div><div><label class="field-label" for="custom-oil-years">Schedule (years)<span class="sr-only"> for Oil/Petroleum</span></label><input id="custom-oil-years" type="number" min="0.01" max="100" step="any" inputmode="decimal" data-number="custom" data-tech="oil" data-key="years" placeholder="Not entered"></div></div></section></div>
-      <form id="challenge-form"><section class="decision-flow" aria-labelledby="decision-title"><p class="eyebrow">YOUR JUDGMENT</p><h2 id="decision-title">Make your recommendation</h2><p class="decision-intro">Use the timing limits and your comparison to decide what is credible for your assigned setting. Energy capacity alone does not shorten the course AI readiness timelines.</p><fieldset class="decision-group"><legend>How credible is the 2030 target?</legend><div class="choice-options" id="feasibility-options"></div></fieldset><div id="condition-field" class="condition-field" hidden><label class="field-label" for="condition">What key condition would need to be met?</label><input id="condition" maxlength="240" placeholder="One brief condition, if useful"></div></section></form>
-      <section class="counter-strip mw-comparison" aria-label="AI readiness energy needed comparison"><div class="field"><label class="field-label" for="prior-counter">Proposed AI Readiness Energy Needed (MW)</label><input class="mw-total-input" id="prior-counter" type="text" inputmode="decimal" maxlength="24" placeholder="Enter MW total" data-number="total" data-side="prior" aria-describedby="prior-basis"><span class="mw-basis" id="prior-basis"></span><button type="button" data-use-combination="prior">Use combination total</button></div><span class="counter-arrow" aria-hidden="true">→</span><div class="field"><label class="field-label" for="revised-counter">Newly Revised AI Readiness Energy Needed for 2030 (MW)</label><input class="mw-total-input" id="revised-counter" type="text" inputmode="decimal" maxlength="24" placeholder="Enter MW total" data-number="total" data-side="revised" aria-describedby="revised-basis"><span class="mw-basis" id="revised-basis"></span><button type="button" data-use-combination="revised">Use combination total</button></div></section>
-      <div class="copy-feedback"><div class="hero-actions"><button type="button" id="copy-summary-bottom">Copy summary of responses</button></div><p id="copy-status" role="status"></p><div id="copy-fallback" hidden><label class="field-label" for="copy-text">Summary of responses — manual copy</label><p class="field-help" id="copy-help">Press Ctrl+C or Command+C to copy the selected text, or use your device’s Copy command.</p><textarea id="copy-text" readonly rows="10" aria-describedby="copy-help"></textarea></div></div>
-    </main>
-    <footer class="site-footer"><p>Save a copy before leaving. Nothing is submitted automatically.</p></footer>
-  </div>
-</div>
+    </details>
+    <p id="input-errors" class="input-errors" role="status" hidden></p>
+    <div class="revision-workspace">
+      <section class="explorer-panel revised-editor" aria-labelledby="revised-title">
+        <p class="eyebrow">MAKE ANY CHANGES</p><h2 id="revised-title" tabindex="-1">Your revised recommendation</h2><p class="editor-intro">Keep your choices or adjust the AI readiness levels and energy mix. The comparison updates as you work.</p>
+        <h3>AI readiness levels</h3><div class="table-scroll" role="region" aria-label="Revised AI readiness levels" tabindex="0"><table class="input-table"><caption>Count × MW each; energy needed is calculated automatically.</caption><thead><tr><th scope="col">AI level</th><th scope="col">Count</th><th scope="col">MW each</th></tr></thead><tbody id="revised-ai"></tbody></table></div><p id="revised-legacy-total" class="field-help" hidden></p>
+        <h3>Energy mix to recommend</h3><label class="field-label" for="revised-picker">Add an energy technology</label><select id="revised-picker" data-picker="revised"></select><div id="revised-energy" class="technology-rows"></div><div id="revised-custom-values" class="custom-editor-container"></div>
+        <div class="timing-checks"><p id="energy-timing"></p><p id="ai-timing"></p></div>
+      </section>
+      <aside class="explorer-panel comparison-glance" aria-labelledby="comparison-title">
+        <p class="eyebrow">SEE WHAT CHANGED</p><h2 id="comparison-title">Your comparison</h2><p class="field-help">Totals update automatically.</p>
+        <div id="comparison-summary"></div><p class="comparison-note">Energy estimates support your judgment. They do not establish overall AI readiness or a reliable electricity supply.</p>
+      </aside>
+    </div>
+    <div id="custom-editor-store" hidden><section class="custom-technology" id="custom-editor-tidal" hidden=""><h3>Tidal Basin</h3><p class="field-help">Enter per-unit estimates from your technology assessment. These values apply wherever this technology is selected.</p><div class="custom-fields"><div><label class="field-label" for="custom-tidal-mw">MW per unit<span class="sr-only"> for Tidal Basin</span></label><input id="custom-tidal-mw" type="number" min="0.01" max="1000000000" step="any" inputmode="decimal" data-number="custom" data-tech="tidal" data-key="mw" placeholder="Not entered"></div><div><label class="field-label" for="custom-tidal-cost">Cost per unit (million USD)<span class="sr-only"> for Tidal Basin</span></label><input id="custom-tidal-cost" type="number" min="0" max="1000000000" step="any" inputmode="decimal" data-number="custom" data-tech="tidal" data-key="cost" placeholder="Not entered"></div><div><label class="field-label" for="custom-tidal-years">Schedule (years)<span class="sr-only"> for Tidal Basin</span></label><input id="custom-tidal-years" type="number" min="0.01" max="100" step="any" inputmode="decimal" data-number="custom" data-tech="tidal" data-key="years" placeholder="Not entered"></div></div></section><section class="custom-technology" id="custom-editor-oil" hidden=""><h3>Oil/Petroleum</h3><p class="field-help">Oil/Petroleum: the packet lists a 22–87 MW reference range. The editable Thika historical example is 87 MW, $146 million, and about 20 months (1.67 years) from power purchase agreement to operation. This is a comparison benchmark, not a general cost or delivery promise; allow additional preparation time and fuel/maintenance costs.</p><button type="button" id="use-oil-example">Use packet example</button><p class="field-help">Enter per-unit estimates from your technology assessment. These values apply wherever this technology is selected.</p><div class="custom-fields"><div><label class="field-label" for="custom-oil-mw">MW per unit<span class="sr-only"> for Oil/Petroleum</span></label><input id="custom-oil-mw" type="number" min="0.01" max="1000000000" step="any" inputmode="decimal" data-number="custom" data-tech="oil" data-key="mw" placeholder="Not entered"></div><div><label class="field-label" for="custom-oil-cost">Cost per unit (million USD)<span class="sr-only"> for Oil/Petroleum</span></label><input id="custom-oil-cost" type="number" min="0" max="1000000000" step="any" inputmode="decimal" data-number="custom" data-tech="oil" data-key="cost" placeholder="Not entered"></div><div><label class="field-label" for="custom-oil-years">Schedule (years)<span class="sr-only"> for Oil/Petroleum</span></label><input id="custom-oil-years" type="number" min="0.01" max="100" step="any" inputmode="decimal" data-number="custom" data-tech="oil" data-key="years" placeholder="Not entered"></div></div></section></div>
+    <form id="challenge-form"><section class="decision-flow" aria-labelledby="decision-title"><p class="eyebrow">MAKE YOUR JUDGMENT</p><h2 id="decision-title">Given this new development, how would you change your earlier recommendation?</h2><fieldset class="decision-group"><legend class="sr-only">Choose your recommendation</legend><div class="choice-options recommendation-options" id="recommendation-options"></div></fieldset><label class="field-label reason-label" for="condition">Main reason or key condition (optional)</label><input id="condition" maxlength="240" placeholder="One brief reason"><p class="field-help">Consider energy, water, infrastructure, workforce, and public support in your assigned setting.</p></section></form>
+    <details class="resource-note calculation-details"><summary>How the comparison works</summary><p>AI energy needed = count × MW for each level. Generation MW, storage power, and the combined Solar + Storage rating are shown separately to avoid double-counting. MW describes power; it does not establish continuous energy availability.</p><p>Energy costs add quantity × course unit estimates as an indicative scenario. Actual costs need not scale linearly. The energy schedule uses the longest selected range, assuming the technologies progress together. Technology schedules and overall AI readiness timelines are separate.</p><p>Tidal Basin uses your entered assessment values. Oil/Petroleum offers the packet’s editable historical example. Missing estimates are marked incomplete.</p></details>
+    <div class="copy-feedback"><div class="hero-actions"><button type="button" id="copy-summary-bottom">Copy summary of responses</button></div><p id="copy-status" role="status"></p><div id="copy-fallback" hidden><label class="field-label" for="copy-text">Summary of responses — manual copy</label><p class="field-help" id="copy-help">Press Ctrl+C or Command+C to copy the selected text, or use your device’s Copy command.</p><textarea id="copy-text" readonly rows="10" aria-describedby="copy-help"></textarea></div></div>
+  </main><footer class="site-footer"><p>Save a copy before leaving. Nothing is submitted automatically.</p></footer>
+</div></div>
 <section class="print-report" id="print-report" aria-label="Printable comparison"></section>
-<dialog id="reset-dialog" aria-labelledby="reset-title" aria-describedby="reset-description"><h2 id="reset-title">Reset this comparison?</h2><p id="reset-description">This clears the earlier decisions, revised selections, and judgment for the current location. Other saved locations stay available.</p><div class="dialog-actions"><button type="button" id="cancel-reset">Keep working</button><button type="button" id="confirm-reset" class="danger">Reset comparison</button></div></dialog>
+<dialog id="reset-dialog" aria-labelledby="reset-title" aria-describedby="reset-description"><h2 id="reset-title">Reset this comparison?</h2><p id="reset-description">This clears the earlier choices, revised choices, and recommendation for the current location. Other saved locations stay available.</p><div class="dialog-actions"><button type="button" id="cancel-reset">Keep working</button><button type="button" id="confirm-reset" class="danger">Reset comparison</button></div></dialog>
 <p class="sr-only" id="activity-status" role="status"></p>
-<noscript><p class="no-script">Enable JavaScript to compare your earlier decisions with the December 31, 2030 target.</p></noscript>
+<noscript><p class="no-script">Enable JavaScript to revise your recommendation and calculate the comparison.</p></noscript>
 <script>(function (root) {
   "use strict";
 
@@ -351,74 +380,60 @@
 })(typeof globalThis !== "undefined" ? globalThis : window);
 
 
-const APP_CONFIG={"student": true, "storageKey": "ai-readiness-acceleration-dashboard-student-v3", "legacyKey": "ai-readiness-student-explorer-v1", "previousKey": "ai-readiness-acceleration-dashboard-student-v2"};
+const APP_CONFIG={"student": true, "storageKey": "ai-readiness-acceleration-dashboard-student-v4", "legacyKey": "ai-readiness-student-explorer-v1", "previousKey": "ai-readiness-acceleration-dashboard-student-v3", "olderKey": "ai-readiness-acceleration-dashboard-student-v2"};
 const COURSE_DATA={"countries": ["Algeria", "Brazil", "Costa Rica", "France", "Ireland", "Japan", "Jordan", "Kenya", "Mexico", "Morocco", "Oman", "Pakistan", "South Korea", "Ukraine", "Venezuela", "Vietnam"], "technologies": [{"name": "Natural Gas Plant", "size": "200-800 MW", "minMW": 200, "maxMW": 800, "minCost": 200, "maxCost": 1300, "minYears": 2, "maxYears": 4, "kind": "generation", "id": "gas", "legacyIndex": 0}, {"name": "Natural Gas Peaker", "size": "50-200 MW", "minMW": 50, "maxMW": 200, "minCost": 35, "maxCost": 240, "minYears": 1, "maxYears": 3, "kind": "generation", "id": "peaker", "legacyIndex": 1}, {"id": "oil", "name": "Oil/Petroleum", "custom": true, "kind": "generation", "size": null, "minMW": null, "maxMW": null, "minCost": null, "maxCost": null, "minYears": null, "maxYears": null}, {"name": "Coal Plant", "size": "500-1,000 MW", "minMW": 500, "maxMW": 1000, "minCost": 5000, "maxCost": 10000, "minYears": 5, "maxYears": 10, "kind": "generation", "id": "coal", "legacyIndex": 2}, {"name": "Nuclear (Large)", "size": "1,000-1,600 MW", "minMW": 1000, "maxMW": 1600, "minCost": 10000, "maxCost": 20000, "minYears": 8, "maxYears": 15, "kind": "generation", "id": "nuclear", "legacyIndex": 3}, {"name": "Small Modular Reactor (SMR)", "size": "50-300 MW", "minMW": 50, "maxMW": 300, "minCost": 300, "maxCost": 3000, "minYears": 4, "maxYears": 7, "kind": "generation", "id": "smr", "legacyIndex": 4}, {"name": "Solar", "size": "50-300 MW", "minMW": 50, "maxMW": 300, "minCost": 80, "maxCost": 1200, "minYears": 1, "maxYears": 2, "kind": "generation", "id": "solar", "legacyIndex": 5}, {"name": "Solar + Storage", "size": "100-500 MW", "minMW": 100, "maxMW": 500, "minCost": 200, "maxCost": 2500, "minYears": 1, "maxYears": 3, "kind": "hybrid", "id": "solar-storage", "legacyIndex": 6}, {"name": "Onshore Wind", "size": "100-300 MW", "minMW": 100, "maxMW": 300, "minCost": 170, "maxCost": 1100, "minYears": 2, "maxYears": 4, "kind": "generation", "id": "onshore", "legacyIndex": 7}, {"name": "Offshore Wind", "size": "300-1,000 MW", "minMW": 300, "maxMW": 1000, "minCost": 2500, "maxCost": 9000, "minYears": 5, "maxYears": 10, "kind": "generation", "id": "offshore", "legacyIndex": 8}, {"name": "Hydropower (Large Dam)", "size": "100-1,000+ MW", "minMW": 100, "maxMW": 1000, "minCost": 250, "maxCost": 16000, "minYears": 5, "maxYears": 10, "kind": "generation", "id": "hydro", "legacyIndex": 9}, {"id": "tidal", "name": "Tidal Basin", "custom": true, "kind": "generation", "size": null, "minMW": null, "maxMW": null, "minCost": null, "maxCost": null, "minYears": null, "maxYears": null}, {"name": "Geothermal", "size": "20-100 MW", "minMW": 20, "maxMW": 100, "minCost": 40, "maxCost": 500, "minYears": 3, "maxYears": 6, "kind": "generation", "id": "geothermal", "legacyIndex": 10}, {"name": "Biomass / Waste-to-Energy", "size": "20-100 MW", "minMW": 20, "maxMW": 100, "minCost": 80, "maxCost": 500, "minYears": 3, "maxYears": 5, "kind": "generation", "id": "biomass", "legacyIndex": 11}, {"name": "Battery Storage (grid-scale)", "size": "50-300 MW", "minMW": 50, "maxMW": 300, "minCost": 65, "maxCost": 400, "minYears": 1, "maxYears": 2, "kind": "storage", "id": "battery", "legacyIndex": 12}], "windowYears": 4, "states": ["Colorado", "Connecticut", "Maryland", "New York", "South Dakota", "Texas", "West Virginia"]};
-const CHOICES={feasibility:{heading:'Judgment about the target',options:[
-    {id:'credible',label:'The target is credible',hint:'The evidence supports the readiness level and energy mix you recommend.',advice:'The 2030 target is credible for the AI readiness level and energy mix recommended.'},
-    {id:'conditional',label:'It depends on key conditions',hint:'Identify the most important condition when explaining your recommendation.',advice:'The 2030 target is credible only if the key conditions identified in the recommendation are met.'},
-    {id:'later',label:'The evidence points to more time',hint:'Explain why the 2030 target is not credible for the readiness level you recommend.',advice:'The evidence points to more time; the 2030 target is not credible for the AI readiness level recommended.'}
-  ]}};
+const CHOICES={recommendation:{options:[
+ {id:'keep',label:'Keep my earlier recommendation',hint:'My earlier choices remain appropriate after considering the new development.'},
+ {id:'modify',label:'Modify my recommendation',hint:'I would change the readiness level, energy mix, or pace.'},
+ {id:'later',label:'Recommend more time',hint:'The evidence supports a longer timeframe.'}
+]}};
 'use strict';
 const $=id=>document.getElementById(id);
 const esc=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const n=ReadinessModel.formatNumber,money=ReadinessModel.formatMoney;
 const clone=value=>JSON.parse(JSON.stringify(value));
-const technologies=COURSE_DATA.technologies;
-const byId=new Map(technologies.map(t=>[t.id,t]));
-const sides=['prior','revised'];
+const technologies=COURSE_DATA.technologies,byId=new Map(technologies.map(t=>[t.id,t])),sides=['prior','revised'];
 const listFor=scope=>scope==='state'&&APP_CONFIG.student?COURSE_DATA.states:COURSE_DATA.countries;
 const quantities=()=>Object.fromEntries(technologies.map(t=>[t.id,0]));
 const emptyAI=()=>ReadinessModel.createState(false).facilities;
 const validCount=value=>Number.isInteger(value)&&value>=0&&value<=9999;
 const validCustom=(key,value)=>Number.isFinite(value)&&value>=0&&(key==='mw'?value>0&&value<=1e9:key==='years'?value>0&&value<=100:value<=1e9);
-function freshCase(){return {ai:emptyAI(),revisedAI:emptyAI(),quantities:quantities(),revisedQuantities:quantities(),custom:{tidal:{mw:null,cost:null,years:null},oil:{mw:null,cost:null,years:null}},override:{prior:null,revised:null},entered:false,revisedEntered:false,feasibility:'',condition:'',records:{schedule:'',cost:''},removedHybrid:false};}
-function freshDraft(){return {version:3,scope:'country',locations:{country:'',state:''},cases:{country:{'':freshCase()},state:{'':freshCase()}}};}
+function freshCase(){return {ai:emptyAI(),revisedAI:emptyAI(),quantities:quantities(),revisedQuantities:quantities(),custom:{tidal:{mw:null,cost:null,years:null},oil:{mw:null,cost:null,years:null}},override:{prior:null,revised:null},entered:false,revisedEntered:false,revisionStarted:false,recommendation:'',condition:'',feasibility:'',records:{schedule:'',cost:''}};}
+function freshDraft(){return {version:4,scope:'country',locations:{country:'',state:''},cases:{country:{'':freshCase()},state:{'':freshCase()}}};}
+function seedRevision(plan){if(plan.revisionStarted)return;plan.revisedAI=clone(plan.ai);plan.revisedQuantities=clone(plan.quantities);plan.override.revised=plan.override.prior;plan.revisedEntered=plan.entered;}
 function normalizeCase(candidate,version){
  const result=freshCase();if(!candidate||typeof candidate!=='object')return result;
  for(const key of ['ai','revisedAI']){const checked=ReadinessModel.validateFacilities(candidate[key]);if(checked.valid)result[key]=checked.facilities;}
- for(const key of ['quantities','revisedQuantities'])for(const tech of technologies){
-  const value=Array.isArray(candidate[key])?candidate[key][tech.legacyIndex]:candidate[key]?.[tech.id];
-  result[key][tech.id]=validCount(value)?value:0;
-  if(key==='revisedQuantities'&&!tech.custom&&tech.maxYears>COURSE_DATA.windowYears)result[key][tech.id]=0;
- }
- if(version<3&&Array.isArray(candidate.quantities))result.removedHybrid=false;
- else result.removedHybrid=candidate.removedHybrid===true;
- for(const tech of technologies.filter(t=>t.custom))for(const key of ['mw','cost','years']){
-  const value=candidate.custom?.[tech.id]?.[key];result.custom[tech.id][key]=validCustom(key,value)?value:null;
- }
+ for(const key of ['quantities','revisedQuantities'])for(const tech of technologies){const value=Array.isArray(candidate[key])?candidate[key][tech.legacyIndex]:candidate[key]?.[tech.id];result[key][tech.id]=validCount(value)?value:0;}
+ for(const tech of technologies.filter(t=>t.custom))for(const key of ['mw','cost','years']){const value=candidate.custom?.[tech.id]?.[key];result.custom[tech.id][key]=validCustom(key,value)?value:null;}
  for(const side of sides){const value=candidate.override?.[side];result.override[side]=Number.isFinite(value)&&value>=0&&value<=1e12?value:null;}
  result.entered=candidate.entered===true||(version===1&&ReadinessModel.validateFacilities(candidate.ai).valid);
  result.revisedEntered=candidate.revisedEntered===true||Object.values(result.revisedAI).some(row=>row.count>0);
- if(CHOICES.feasibility.options.some(o=>o.id===candidate.feasibility))result.feasibility=candidate.feasibility;
+ result.revisionStarted=version===4?candidate.revisionStarted===true:result.revisedEntered||Object.values(result.revisedQuantities).some(q=>q>0)||result.override.revised!==null;
+ if(CHOICES.recommendation.options.some(o=>o.id===candidate.recommendation))result.recommendation=candidate.recommendation;
+ if(['credible','conditional','later'].includes(candidate.feasibility))result.feasibility=candidate.feasibility;
  if(typeof candidate.condition==='string')result.condition=candidate.condition.slice(0,240);
  for(const key of ['schedule','cost']){const value=version<3?candidate[key]:candidate.records?.[key];if(typeof value==='string')result.records[key]=value.slice(0,120);}
- return result;
+ seedRevision(result);return result;
 }
 function normalizeDraft(candidate){
- const result=freshDraft();if(!candidate||![1,2,3].includes(candidate.version)||!candidate.cases)return result;
- const scopes=APP_CONFIG.student?['country','state']:['country'];
- if(scopes.includes(candidate.scope))result.scope=candidate.scope;
+ const result=freshDraft();if(!candidate||![1,2,3,4].includes(candidate.version)||!candidate.cases)return result;
+ const scopes=APP_CONFIG.student?['country','state']:['country'];if(scopes.includes(candidate.scope))result.scope=candidate.scope;
  for(const scope of scopes){
   const pool=candidate.version===1&&!APP_CONFIG.student?candidate.cases:candidate.cases?.[scope];
   for(const place of ['',...listFor(scope)])if(pool&&Object.hasOwn(pool,place))result.cases[scope][place]=normalizeCase(pool[place],candidate.version);
   const place=candidate.version===1&&!APP_CONFIG.student?candidate.country:candidate.locations?.[scope];
   if(listFor(scope).includes(place))result.locations[scope]=place;
   if(!Object.hasOwn(result.cases[scope],result.locations[scope]))result.cases[scope][result.locations[scope]]=freshCase();
- }
- return result;
+ }return result;
 }
 let draft=freshDraft(),errors=[],copyRequest=0;
-const current=()=>draft.cases[draft.scope][draft.locations[draft.scope]];
-const selectedLocation=()=>draft.locations[draft.scope];
+const current=()=>draft.cases[draft.scope][draft.locations[draft.scope]],selectedLocation=()=>draft.locations[draft.scope];
 const locationLabel=()=>draft.scope==='state'?'Assigned U.S. state':'Assigned country';
-const range=values=>n(values[0])+(values[0]===values[1]?'':'–'+n(values[1]));
-const mw=values=>range(values)+' MW';
+const range=values=>n(values[0])+(values[0]===values[1]?'':'–'+n(values[1])),mw=values=>range(values)+' MW';
 const dollars=values=>money(values[0])+(values[0]===values[1]?'':'–'+money(values[1]));
-function getTechnology(plan,tech){
- if(!tech.custom)return tech;
- const value=plan.custom[tech.id];return {...tech,minMW:value.mw,maxMW:value.mw,minCost:value.cost,maxCost:value.cost,minYears:value.years,maxYears:value.years};
-}
-function fits(plan,tech){const actual=getTechnology(plan,tech);return actual.maxYears!==null&&actual.maxYears<=COURSE_DATA.windowYears;}
+function getTechnology(plan,tech){if(!tech.custom)return tech;const v=plan.custom[tech.id];return {...tech,minMW:v.mw,maxMW:v.mw,minCost:v.cost,maxCost:v.cost,minYears:v.years,maxYears:v.years};}
+function timingLabel(tech){return tech.maxYears===null?'Timing not entered':tech.minYears>COURSE_DATA.windowYears?'Longer than four-year target':tech.maxYears>COURSE_DATA.windowYears?'May need more than four years':'Within four-year estimate';}
 function calculate(plan,side){
  const ai=ReadinessModel.calculate(side==='prior'?plan.ai:plan.revisedAI),values=side==='prior'?plan.quantities:plan.revisedQuantities;
  const generation=[0,0],storage=[0,0],hybrid=[0,0],cost=[0,0],years=[0,0],missing={generation:[],storage:[],hybrid:[],cost:[],years:[]},selected=[];
@@ -428,152 +443,118 @@ function calculate(plan,side){
   if(tech.minCost===null)missing.cost.push(tech.name);else{cost[0]+=quantity*tech.minCost;cost[1]+=quantity*tech.maxCost;}
   if(tech.minYears===null)missing.years.push(tech.name);else{years[0]=Math.max(years[0],tech.minYears);years[1]=Math.max(years[1],tech.maxYears);}
  }
- return {ai,demand:plan.override[side]??ai.totalMW,basis:plan.override[side]===null?'Combination of levels':'Entered MW total',generation,storage,hybrid,cost,years,missing,selected,open:selected.some(({tech})=>tech.kind==='generation'&&tech.size?.includes('+'))};
+ return {ai,demand:plan.override[side]??ai.totalMW,basis:plan.override[side]===null?'Count × MW for each AI level':'Previously saved MW total',generation,storage,hybrid,cost,years,missing,selected,open:selected.some(({tech})=>tech.kind==='generation'&&tech.size?.includes('+'))};
 }
-function complete(){const plan=current();return !!selectedLocation()&&plan.entered&&plan.revisedEntered&&!!plan.feasibility&&!errors.length&&sides.every(side=>Object.values(calculate(plan,side).missing).every(list=>!list.length));}
+function complete(){const p=current();return !!selectedLocation()&&p.entered&&p.revisedEntered&&!!p.recommendation&&!errors.length&&sides.every(side=>{const r=calculate(p,side);return (!r.demand||r.selected.length>0)&&Object.values(r.missing).every(list=>!list.length);});}
 function save(){try{window.localStorage.setItem(APP_CONFIG.storageKey,JSON.stringify(draft));$('save-status').textContent='Saved in this browser for this location.';}catch{$('save-status').textContent='Browser saving is unavailable. Copy your summary or save a PDF before leaving.';}}
 function load(){
- try{for(const key of [APP_CONFIG.storageKey,APP_CONFIG.previousKey,APP_CONFIG.legacyKey]){
-  const raw=window.localStorage.getItem(key);if(!raw)continue;const value=JSON.parse(raw);if(![1,2,3].includes(value?.version)||!value.cases)continue;
-  draft=normalizeDraft(value);$('save-status').textContent=value.version===3?'Your saved comparison is ready.':'Your earlier Acceleration Challenge entries are restored. Review them before revising.';return;
- }}catch{$('save-status').textContent='Starting fresh. Copy your summary or save a PDF to keep your work.';}
+ for(const key of [APP_CONFIG.storageKey,APP_CONFIG.previousKey,APP_CONFIG.olderKey,APP_CONFIG.legacyKey]){
+  try{const raw=window.localStorage.getItem(key);if(!raw)continue;const value=JSON.parse(raw);if(![1,2,3,4].includes(value?.version)||!value.cases)continue;draft=normalizeDraft(value);$('save-status').textContent=value.version===4?'Your saved recommendation is ready.':'Your earlier responses are restored. Review them before making changes.';return;}
+  catch{$('save-status').textContent='Starting fresh. Copy your summary or save a PDF to keep your work.';}
+ }
 }
 function clearCopy(){copyRequest++;$('copy-fallback').hidden=true;$('copy-text').value='';$('copy-status').textContent='';}
-function rowsForAI(side){return ReadinessModel.LEVELS.map(level=>`<tr><th scope="row">${esc(level.label)}<small>${esc(level.power)}</small></th><td><label class="sr-only" for="${side}-count-${level.id}">${side==='prior'?'Proposed':'Revised'} ${esc(level.label)} AI count</label><input id="${side}-count-${level.id}" type="number" min="0" max="1000" step="1" inputmode="numeric" data-number="count" data-side="${side}" data-level="${level.id}"></td><td><label class="sr-only" for="${side}-mw-${level.id}">MW per ${esc(level.label)} AI demand unit, ${side==='prior'?'proposed':'revised'}</label><input id="${side}-mw-${level.id}" type="number" min="0.01" max="1000000" step="0.01" inputmode="decimal" data-number="mw" data-side="${side}" data-level="${level.id}"></td></tr>`).join('');}
-function buildAI(){for(const side of sides)$(side+'-ai').innerHTML=rowsForAI(side);}
+function rowsForAI(side){return ReadinessModel.LEVELS.map(level=>`<tr><th scope="row">${esc(level.label)}<small>${esc(level.power)}</small></th><td><label class="sr-only" for="${side}-count-${level.id}">${side==='prior'?'Earlier':'Revised'} ${esc(level.label)} AI count</label><input id="${side}-count-${level.id}" type="number" min="0" max="1000" step="1" inputmode="numeric" data-number="count" data-side="${side}" data-level="${level.id}"></td><td><label class="sr-only" for="${side}-mw-${level.id}">MW per ${esc(level.label)} AI level, ${side==='prior'?'earlier':'revised'}</label><input id="${side}-mw-${level.id}" type="number" min="0.01" max="1000000" step="0.01" inputmode="decimal" data-number="mw" data-side="${side}" data-level="${level.id}"></td></tr>`).join('');}
+function fillAI(){for(const side of sides){$(side+'-ai').innerHTML=rowsForAI(side);const values=side==='prior'?current().ai:current().revisedAI;for(const level of ReadinessModel.LEVELS){$(side+'-count-'+level.id).value=values[level.id].count;$(side+'-mw-'+level.id).value=values[level.id].mw;}}}
 function techDescription(tech){return (tech.minMW===null?'MW not entered':mw([tech.minMW,tech.maxMW]))+' · '+(tech.minCost===null?'cost not entered':dollars([tech.minCost,tech.maxCost]))+' per unit · '+(tech.minYears===null?'schedule not entered':range([tech.minYears,tech.maxYears])+' years');}
-function useOilExample(){
- const example={mw:87,cost:146,years:1.67};
- for(const [key,value] of Object.entries(example))$('custom-oil-'+key).value=value;
- return readNumbers($('custom-oil-mw'));
-}
-function placeCustomEditors(){
- const plan=current();
- for(const tech of technologies.filter(t=>t.custom)){
-  const editor=$('custom-editor-'+tech.id);
-  const side=plan.quantities[tech.id]>0?'prior':plan.revisedQuantities[tech.id]>0?'revised':null;
-  const parent=$(side?side+'-custom-values':'custom-editor-store');
-  if(editor.parentElement!==parent)parent.append(editor);
-  editor.hidden=side===null;
- }
-}
+function placeCustomEditors(){for(const tech of technologies.filter(t=>t.custom)){const p=current(),side=p.revisedQuantities[tech.id]>0?'revised':p.quantities[tech.id]>0?'prior':null,editor=$('custom-editor-'+tech.id),parent=$(side?side+'-custom-values':'custom-editor-store');if(editor.parentElement!==parent)parent.append(editor);editor.hidden=side===null;}}
 function buildEnergy(side){
- const plan=current(),values=side==='prior'?plan.quantities:plan.revisedQuantities;
- $(side+'-picker').innerHTML='<option value="">Choose a technology</option>'+technologies.filter(t=>!values[t.id]).map(base=>{const tech=getTechnology(plan,base),disabled=side==='revised'&&tech.maxYears!==null&&!fits(plan,base);return `<option value="${tech.id}"${disabled?' disabled':''}>${esc(tech.name)}${disabled?' — outside four-year window':tech.custom&&tech.maxYears===null?' — enter assessment values':''}</option>`;}).join('');
- $(side+'-picker').value='';
- $(side+'-energy').innerHTML=technologies.filter(t=>values[t.id]>0).map(base=>{const tech=getTechnology(plan,base);return `<div class="technology-row"><div><strong>${esc(tech.name)}</strong><small id="${side}-tech-help-${tech.id}">${esc(techDescription(tech))}</small>${tech.custom?'<small>Learner-entered technology assessment values</small>':''}</div><label for="${side}-tech-${tech.id}">Quantity<input id="${side}-tech-${tech.id}" type="number" min="0" max="9999" step="1" value="${values[tech.id]}" inputmode="numeric" data-number="technology" data-side="${side}" data-index="${tech.id}" aria-describedby="${side}-tech-help-${tech.id}"></label><button type="button" class="remove-technology" data-remove="${tech.id}" data-side="${side}" aria-label="Remove ${esc(tech.name)} from ${side==='prior'?'proposed':'revised'} energy combination">Remove</button></div>`;}).join('')||'<p class="empty-energy">No technologies selected.</p>';
- placeCustomEditors();
+ const p=current(),values=side==='prior'?p.quantities:p.revisedQuantities;
+ $(side+'-picker').innerHTML='<option value="">Choose a technology</option>'+technologies.filter(t=>!values[t.id]).map(base=>{const t=getTechnology(p,base);return `<option value="${t.id}">${esc(t.name)}${side==='revised'?' — '+esc(timingLabel(t)):''}</option>`;}).join('');$(side+'-picker').value='';
+ $(side+'-energy').innerHTML=technologies.filter(t=>values[t.id]>0).map(base=>{const t=getTechnology(p,base),shared=side==='prior'&&t.custom&&p.revisedQuantities[t.id]>0;return `<div class="technology-row"><div><strong>${esc(t.name)}</strong><small id="${side}-tech-help-${t.id}">${esc(techDescription(t))}</small>${side==='revised'?`<span class="timing-label${t.maxYears===null||t.maxYears>COURSE_DATA.windowYears?' attention':''}">${esc(timingLabel(t))}</span>`:''}${shared?`<a class="shared-link" href="#custom-editor-${t.id}">Edit shared estimates in the revised mix</a>`:''}</div><label for="${side}-tech-${t.id}">Quantity<input id="${side}-tech-${t.id}" type="number" min="0" max="9999" step="1" value="${values[t.id]}" inputmode="numeric" data-number="technology" data-side="${side}" data-index="${t.id}" aria-describedby="${side}-tech-help-${t.id}"></label><button type="button" class="remove-technology" data-remove="${t.id}" data-side="${side}" aria-label="Remove ${esc(t.name)} from ${side==='prior'?'earlier':'revised'} energy mix">Remove</button></div>`;}).join('')||'<p class="empty-energy">No technologies selected.</p>';placeCustomEditors();
 }
-function renderChoices(){for(const option of CHOICES.feasibility.options){const selected=current().feasibility===option.id;$('feasibility-'+option.id).checked=selected;$('card-feasibility-'+option.id).classList.toggle('selected',selected);}$('condition-field').hidden=current().feasibility!=='conditional';}
-function metric(result,key){
- const formatter=key==='cost'?dollars:key==='years'?v=>range(v)+' years':mw;
- if(result.missing[key].length)return 'Incomplete — missing '+(key==='years'?'schedule':key==='cost'?'cost':'MW')+' for '+result.missing[key].join(', ')+'. Known '+(key==='years'?'schedule range':key==='cost'?'cost subtotal':'capacity subtotal')+': '+formatter(result[key]);
- return key==='generation'&&result.open?range(result[key])+'+ MW':formatter(result[key]);
+function metric(result,key){const formatter=key==='cost'?dollars:key==='years'?v=>range(v)+' years':mw;if(result.missing[key].length)return 'Incomplete: add '+(key==='years'?'schedule':key==='cost'?'cost':'MW')+' for '+result.missing[key].join(', ')+'. Known subtotal: '+formatter(result[key]);return key==='generation'&&result.open?range(result[key])+'+ MW':formatter(result[key]);}
+function resultLines(result){if(!result.selected.length)return ['No energy technologies selected.'];const lines=['Selected generation capacity: '+metric(result,'generation')];if(result.storage[1]||result.missing.storage.length)lines.push('Battery power, separate from generation: '+metric(result,'storage'));if(result.hybrid[1]||result.missing.hybrid.length)lines.push('Solar + Storage combined rating, separate from generation: '+metric(result,'hybrid'));lines.push('Indicative energy cost: '+metric(result,'cost'),'Energy technology schedule: '+metric(result,'years'));return lines;}
+function energyTiming(result){
+ if(!result.selected.length)return 'Select an energy technology to see how its schedule compares with the four-year target.';
+ const late=result.selected.filter(({tech:t})=>t.minYears!==null&&t.minYears>4).map(({tech:t})=>t.name),uncertain=result.selected.filter(({tech:t})=>t.minYears!==null&&t.minYears<=4&&t.maxYears>4).map(({tech:t})=>t.name),parts=[];
+ if(late.length)parts.push('Longer than four years: '+late.join(', ')+'.');
+ if(uncertain.length)parts.push('May need more than four years: '+uncertain.join(', ')+'.');
+ if(result.missing.years.length)parts.push('Timing not entered: '+result.missing.years.join(', ')+'.');
+ if(!parts.length)parts.push('The selected energy schedule estimates fit within four years.');
+ if(result.selected.some(({tech:t})=>t.id==='smr'))parts.push('SMR: the course estimate is 4–7 years. The hypothetical certification does not shorten this estimate.');
+ return parts.join(' ');
 }
-function resultLines(result){
- if(!result.selected.length)return ['Select an energy technology to calculate energy estimates.'];
- const lines=['Selected generation capacity: '+metric(result,'generation')];
- if(result.storage[1]||result.missing.storage.length)lines.push('Battery power, separate from generation: '+metric(result,'storage'));
- if(result.hybrid[1]||result.missing.hybrid.length)lines.push('Solar + Storage combined rating, separate from generation: '+metric(result,'hybrid'));
- lines.push('Indicative energy cost: '+metric(result,'cost'),'Energy technology schedule: '+metric(result,'years'));
- return lines;
-}
+function renderChoices(){for(const option of CHOICES.recommendation.options){const selected=current().recommendation===option.id;$('recommendation-'+option.id).checked=selected;$('card-recommendation-'+option.id).classList.toggle('selected',selected);}}
 function renderResults(){
- const plan=current();for(const side of sides){
-  const result=calculate(plan,side);$(side+'-totals').innerHTML=resultLines(result).map(line=>'<p>'+esc(line)+'</p>').join('');
-  const field=$(side+'-counter'),entered=side==='prior'?plan.entered:plan.revisedEntered;
-  if(document.activeElement!==field)field.value=entered?String(result.demand):'';
-  $(side+'-basis').textContent=entered?result.basis:'Enter your MW total or use the combination above.';
- }
- const result=calculate(plan,'revised');
- const outside=result.selected.filter(({tech})=>tech.maxYears!==null&&tech.maxYears>COURSE_DATA.windowYears).map(r=>r.tech.name);
- $('energy-timing').textContent=!result.selected.length?'Select energy technologies to check the four-year target.':outside.length?'Outside the four-year window: '+outside.join(', ')+'.':result.missing.years.length?'Timing cannot be checked until the missing schedules are entered.':'The selected energy schedules fit the four-year window.';
- const selectedLevels=ReadinessModel.LEVELS.filter(level=>plan.revisedAI[level.id].count>0);
- $('ai-timing').textContent=selectedLevels.length?'Course AI planning horizons: '+selectedLevels.map(l=>l.label+' '+l.years.join('–')+' years').join('; ')+'. Compare these with the four-year target.':plan.override.revised!==null?'Revised MW target entered. Use your assessment to judge its timing.':'Record the revised combination or enter your revised MW target below. Assess its timing separately.';
- $('migration-note').hidden=!plan.removedHybrid;
+ const p=current(),before=calculate(p,'prior'),after=calculate(p,'revised');
+ const demand=(result,entered)=>entered?n(result.demand)+' MW':'Not entered';
+ const rows=[['AI energy needed',demand(before,p.entered),demand(after,p.revisedEntered)],['Generation capacity',before.selected.length?metric(before,'generation'):'Not selected',after.selected.length?metric(after,'generation'):'Not selected']];
+ for(const [key,label] of [['storage','Battery power (separate)'],['hybrid','Solar + Storage (separate)']])if(before[key][1]||after[key][1]||before.missing[key].length||after.missing[key].length)rows.push([label,metric(before,key),metric(after,key)]);
+ rows.push(['Indicative energy cost',before.selected.length?metric(before,'cost'):'Not selected',after.selected.length?metric(after,'cost'):'Not selected'],['Energy schedule',before.selected.length?metric(before,'years'):'Not selected',after.selected.length?metric(after,'years'):'Not selected']);
+ $('comparison-summary').innerHTML='<table class="comparison-table"><caption>Earlier choices and revised recommendation</caption><thead><tr><th scope="col">Measure</th><th scope="col">Earlier</th><th scope="col">Revised</th></tr></thead><tbody>'+rows.map(row=>'<tr><th scope="row">'+esc(row[0])+'</th><td>'+esc(row[1])+'</td><td>'+esc(row[2])+'</td></tr>').join('')+'</tbody></table>';
+ const levels=before.ai.rows.filter(r=>r.count>0).map(r=>n(r.count)+' '+r.level.label.toLowerCase()).join(', '),mix=before.selected.map(({tech:t,quantity:q})=>t.name+' × '+n(q)).join('; ');
+ $('earlier-overview').textContent=(p.entered?(levels?levels+' · ':'')+n(before.demand)+' MW needed':'Earlier AI levels not entered')+(mix?' · '+mix:' · Earlier energy mix not entered');
+ for(const side of sides){const has=p.override[side]!==null,node=$(side+'-legacy-total');node.hidden=!has;node.textContent=has?'Using your previously saved total of '+n(p.override[side])+' MW. Editing the AI levels switches to the calculated combination total.':'';}
+ const judgments={credible:'The target is credible',conditional:'It depends on key conditions',later:'The evidence points to more time'};
+ $('earlier-judgment').hidden=!p.feasibility;$('earlier-judgment').textContent=p.feasibility?'Your previously saved target judgment: '+judgments[p.feasibility]+'. Choose your recommendation below.':'';
+ $('energy-timing').textContent=energyTiming(after);
+ const selectedLevels=ReadinessModel.LEVELS.filter(level=>p.revisedAI[level.id].count>0);
+ $('ai-timing').textContent=selectedLevels.length?'AI readiness planning horizons: '+selectedLevels.map(l=>l.label+' '+l.years.join('–')+' years').join('; ')+'. Energy availability alone does not establish readiness within four years.':p.override.revised!==null?'Use your assessment to judge the overall readiness timeline for your saved MW total.':'AI readiness timing is assessed separately from energy technology schedules.';
  renderChoices();
 }
 function sync(){
  if(APP_CONFIG.student)$('scope').value=draft.scope;
  $('location-label').textContent=locationLabel();$('location').innerHTML='<option value="">Choose a '+(draft.scope==='state'?'state':'country')+'</option>'+listFor(draft.scope).map(name=>`<option value="${esc(name)}">${esc(name)}</option>`).join('');$('location').value=selectedLocation();
- buildAI();for(const side of sides){const ai=side==='prior'?current().ai:current().revisedAI;for(const level of ReadinessModel.LEVELS){$(side+'-count-'+level.id).value=ai[level.id].count;$(side+'-mw-'+level.id).value=ai[level.id].mw;}buildEnergy(side);}
- for(const tech of technologies.filter(t=>t.custom))for(const key of ['mw','cost','years'])$('custom-'+tech.id+'-'+key).value=current().custom[tech.id][key]??'';
- $('condition').value=current().condition;errors=[];$('input-errors').hidden=true;$('filter-status').textContent='';clearCopy();renderResults();
+ fillAI();for(const side of sides)buildEnergy(side);
+ for(const t of technologies.filter(t=>t.custom))for(const key of ['mw','cost','years'])$('custom-'+t.id+'-'+key).value=current().custom[t.id][key]??'';
+ $('condition').value=current().condition;errors=[];$('input-errors').hidden=true;$('copy-earlier-status').textContent='';clearCopy();renderResults();
 }
-function parsedTotal(text){const clean=text.trim().replace(/,/g,'').replace(/\s*MW$/i,'').trim();return /^(?:\d+(?:\.\d{0,2})?|\.\d{1,2})$/.test(clean)?Number(clean):NaN;}
 function readNumbers(edited=null){
  const candidate=clone(current());errors=[];
  for(const field of document.querySelectorAll('[data-number]')){
-  const type=field.dataset.number,raw=field.value.trim(),value=type==='total'?parsedTotal(raw):raw===''?NaN:Number(raw);
-  let valid=true;
-  if(type==='custom'){
-   valid=raw===''||validCustom(field.dataset.key,value);
-   if(valid)candidate.custom[field.dataset.tech][field.dataset.key]=raw===''?null:value;
-  }else if(type==='total'){
-   valid=raw===''||(Number.isFinite(value)&&value>=0&&value<=1e12);
-   if(valid&&field===edited){candidate.override[field.dataset.side]=raw===''?null:value;candidate[field.dataset.side==='prior'?'entered':'revisedEntered']=raw!==''||candidate[field.dataset.side==='prior'?'entered':'revisedEntered'];}
-  }else if(type==='technology'){
-   valid=validCount(value);if(valid)candidate[field.dataset.side==='prior'?'quantities':'revisedQuantities'][field.dataset.index]=value;
-  }else{
-   valid=type==='count'?Number.isInteger(value)&&value>=0&&value<=1000:Number.isFinite(value)&&value>=.01&&value<=1e6&&Math.abs(value*100-Math.round(value*100))<.00001;
-   if(valid)candidate[field.dataset.side==='prior'?'ai':'revisedAI'][field.dataset.level][type==='count'?'count':'mw']=value;
-   if(valid&&field===edited){candidate.override[field.dataset.side]=null;candidate[field.dataset.side==='prior'?'entered':'revisedEntered']=true;}
-  }
-  field.setAttribute('aria-invalid',valid?'false':'true');
-  const help=type==='total'?field.dataset.side+'-basis':type==='technology'?field.dataset.side+'-tech-help-'+field.dataset.index:'';
-  const described=[help,valid?'':'input-errors'].filter(Boolean).join(' ');
-  if(described)field.setAttribute('aria-describedby',described);else field.removeAttribute('aria-describedby');
-  if(!valid)errors.push(field.id+': enter a valid nonnegative number'+(type==='count'||type==='technology'?' of whole units.':'.'));
+  const type=field.dataset.number,raw=field.value.trim(),value=raw===''?NaN:Number(raw);let valid;
+  if(type==='custom'){valid=raw===''||validCustom(field.dataset.key,value);if(valid)candidate.custom[field.dataset.tech][field.dataset.key]=raw===''?null:value;}
+  else if(type==='technology'){valid=validCount(value);if(valid)candidate[field.dataset.side==='prior'?'quantities':'revisedQuantities'][field.dataset.index]=value;}
+  else{valid=type==='count'?Number.isInteger(value)&&value>=0&&value<=1000:Number.isFinite(value)&&value>=.01&&value<=1e6&&Math.abs(value*100-Math.round(value*100))<.00001;if(valid)candidate[field.dataset.side==='prior'?'ai':'revisedAI'][field.dataset.level][type==='count'?'count':'mw']=value;if(valid&&field===edited){candidate.override[field.dataset.side]=null;candidate[field.dataset.side==='prior'?'entered':'revisedEntered']=true;}}
+  field.setAttribute('aria-invalid',valid?'false':'true');const help=type==='technology'?field.dataset.side+'-tech-help-'+field.dataset.index:'',described=[help,valid?'':'input-errors'].filter(Boolean).join(' ');if(described)field.setAttribute('aria-describedby',described);else field.removeAttribute('aria-describedby');
+  if(!valid)errors.push((type==='custom'?byId.get(field.dataset.tech).name+' '+field.dataset.key:type==='technology'?byId.get(field.dataset.index).name+' quantity':(field.dataset.side==='prior'?'Earlier':'Revised')+' '+field.dataset.level+' '+type)+': enter a valid '+(type==='count'||type==='technology'?'nonnegative whole number.':'number.'));
  }
  $('input-errors').hidden=!errors.length;$('input-errors').textContent=errors.length?'Check the highlighted entries. Results and saved work use the last valid values. '+errors.join(' '):'';
  if(errors.length){renderResults();return false;}
- draft.cases[draft.scope][selectedLocation()]=candidate;
+ if(edited?.dataset.side==='revised'){candidate.revisionStarted=true;if(candidate.recommendation==='keep')candidate.recommendation='';}
+ seedRevision(candidate);draft.cases[draft.scope][selectedLocation()]=candidate;
+ if(edited?.dataset.side==='prior'&&!candidate.revisionStarted){for(const level of ReadinessModel.LEVELS){$('revised-count-'+level.id).value=candidate.revisedAI[level.id].count;$('revised-mw-'+level.id).value=candidate.revisedAI[level.id].mw;}buildEnergy('revised');}
  if(edited?.dataset.number==='custom')for(const side of sides)buildEnergy(side);
  renderResults();save();return true;
 }
-function energyLines(result){return result.selected.length?result.selected.map(({tech,quantity})=>tech.name+' × '+n(quantity)+'; '+techDescription(tech)+(tech.custom?' (learner-entered values)':'')):['No energy technologies selected.'];}
-function aiLines(plan,side,result){const entered=side==='prior'?plan.entered:plan.revisedEntered;return [
- (side==='prior'?'Proposed':'Newly revised for 2030')+' AI readiness energy needed: '+(entered?n(result.demand)+' MW':'Not entered'),
- 'MW basis: '+result.basis,
- ...result.ai.rows.filter(r=>r.count>0).map(r=>r.level.label+': '+n(r.count)+' × '+n(r.mw)+' MW = '+n(r.totalMW)+' MW')];}
+function energyLines(result){return result.selected.length?result.selected.map(({tech,quantity})=>tech.name+' × '+n(quantity)+'; '+techDescription(tech)+(tech.custom?' (learner-entered estimates)':'')):['No energy technologies selected.'];}
+function aiLines(p,side,result){return ['AI energy needed: '+((side==='prior'?p.entered:p.revisedEntered)?n(result.demand)+' MW':'Not entered'),'MW basis: '+result.basis,...result.ai.rows.filter(r=>r.count>0).map(r=>r.level.label+': '+n(r.count)+' × '+n(r.mw)+' MW = '+n(r.totalMW)+' MW')];}
 function responseSummaryText(){
- const plan=current(),prior=calculate(plan,'prior'),revised=calculate(plan,'revised');
- const lines=['THE 2030 ACCELERATION CHALLENGE — SUMMARY OF RESPONSES',APP_CONFIG.student?'Student version':'Country version',locationLabel()+': '+(selectedLocation()||'Not selected'),'Status: '+(complete()?'Recommendation for review':'Draft responses'),'New target: December 31, 2030'];
+ const p=current(),before=calculate(p,'prior'),after=calculate(p,'revised');
+ const lines=['THE 2030 ACCELERATION CHALLENGE — SUMMARY OF RESPONSES',APP_CONFIG.student?'Student version':'Country version',locationLabel()+': '+(selectedLocation()||'Not selected'),'Status: '+(complete()?'Recommendation recorded':'Draft responses'),'Target: end of 2030; four-year planning window','Question: Given this new development, how would you change your earlier recommendation?'];
  if(errors.length)lines.push('INVALID EDITS EXCLUDED — last valid values used.',...errors);
- lines.push('','PROPOSED AI READINESS',...aiLines(plan,'prior',prior),...energyLines(prior),...resultLines(prior),'','NEWLY REVISED FOR 2030',...aiLines(plan,'revised',revised),...energyLines(revised),...resultLines(revised),$('energy-timing').textContent,$('ai-timing').textContent);
- if(plan.records.schedule||plan.records.cost)lines.push('','EARLIER SAVED RECORDS (unchanged text, separate from calculated estimates)','Schedule: '+(plan.records.schedule||'Not recorded'),'Cost: '+(plan.records.cost||'Not recorded'));
- if(plan.removedHybrid)lines.push('Solar + Storage is available again. Review earlier combined selections if needed.');
- lines.push('','TARGET CREDIBILITY',CHOICES.feasibility.options.find(o=>o.id===plan.feasibility)?.label??'Not selected');
- if(plan.feasibility==='conditional')lines.push('Key condition: '+(plan.condition.trim()||'Not provided'));
- lines.push('','CALCULATION BASIS','MW totals use the entered total when supplied; otherwise count × MW for each AI level. Editing a combination returns that side to its calculated total.',
- 'Known technology ranges retain the course values. Solar + Storage is reported separately from generation and standalone battery power. Oil/Petroleum offers an editable historical packet example: 87 MW, $146M, about 20 months from agreement to operation, excluding earlier preparation, fuel and maintenance. Tidal Basin has no preset range. Missing values are identified, not treated as zero.',
- 'Energy costs sum quantity × unit cost as an indicative scenario. Energy schedules use the longest selected range, assuming overlapping work. Batteries are separate from generation. Energy timing and AI readiness timing are assessed separately.');
+ lines.push('','EARLIER RECOMMENDATION',...aiLines(p,'prior',before),...energyLines(before),...resultLines(before),'','REVISED RECOMMENDATION',...aiLines(p,'revised',after),...energyLines(after),...resultLines(after),'','TIMING CHECK',energyTiming(after),$('ai-timing').textContent,'','MY JUDGMENT',CHOICES.recommendation.options.find(o=>o.id===p.recommendation)?.label??'Not selected');
+ if(p.condition.trim())lines.push('Main reason or key condition: '+p.condition.trim());
+ if(p.records.schedule||p.records.cost||p.feasibility){lines.push('','PREVIOUSLY SAVED RESPONSES');if(p.records.schedule)lines.push('Earlier schedule record: '+p.records.schedule);if(p.records.cost)lines.push('Earlier cost record: '+p.records.cost);if(p.feasibility)lines.push('Previous target judgment: '+({credible:'The target is credible',conditional:'It depends on key conditions',later:'The evidence points to more time'}[p.feasibility]));}
+ lines.push('','CALCULATION BASIS','AI energy needed is count × MW per level. Previously saved manual MW totals are retained until the relevant combination is edited.','Generation capacity, battery power, and the Solar + Storage combined rating are reported separately. These power estimates do not establish continuous energy availability.','Energy costs sum quantity × unit estimates as an indicative scenario; actual costs need not scale linearly. Energy schedules use the longest selected range, assuming overlapping work. Energy timing and overall AI readiness timing are assessed separately.','All course technologies remain available for comparison. A timing warning does not remove a choice. The hypothetical SMR certification does not shorten the 4–7 year course estimate.','Tidal Basin has no preset estimates. Oil/Petroleum offers the editable historical packet example: 87 MW, $146M, about 20 months from agreement to operation, excluding earlier preparation, fuel and maintenance. Missing estimates are marked incomplete.');
  return lines.join('\n');
 }
 async function copySummary(){clearCopy();const request=copyRequest,text=responseSummaryText();try{await navigator.clipboard.writeText(text);if(request===copyRequest)$('copy-status').textContent='Summary of responses copied. Paste it into ThingLink or your document.';}catch{if(request!==copyRequest)return;$('copy-text').value=text;$('copy-fallback').hidden=false;$('copy-text').focus();$('copy-text').select();$('copy-status').textContent='Your summary is selected below for manual copying.';}}
 function printHTML(){return '<header class="print-heading"><h1>The 2030 Acceleration Challenge</h1></header><div class="print-response">'+responseSummaryText().split('\n').map(line=>line?'<p>'+esc(line)+'</p>':'<br>').join('')+'</div>';}
+function updateEnergy(side){buildEnergy(side);if(side==='prior'&&!current().revisionStarted){seedRevision(current());buildEnergy('revised');}renderResults();save();}
 load();
-$('feasibility-options').innerHTML=CHOICES.feasibility.options.map(o=>`<label class="choice-card" id="card-feasibility-${o.id}" for="feasibility-${o.id}"><input id="feasibility-${o.id}" type="radio" name="feasibility" value="${o.id}" data-choice="feasibility"><span><strong>${esc(o.label)}</strong><small>${esc(o.hint)}</small></span></label>`).join('');
+$('recommendation-options').innerHTML=CHOICES.recommendation.options.map(o=>`<label class="choice-card" id="card-recommendation-${o.id}" for="recommendation-${o.id}"><input id="recommendation-${o.id}" type="radio" name="recommendation" value="${o.id}" data-choice="recommendation"><span><strong>${esc(o.label)}</strong><small>${esc(o.hint)}</small></span></label>`).join('');
 sync();
-document.addEventListener('input',event=>{const field=event.target;if(field.id==='copy-text')return;clearCopy();if(field.dataset.number){readNumbers(field);return;}if(field.id==='condition'){current().condition=field.value.slice(0,240);save();}});
+document.addEventListener('input',event=>{const f=event.target;if(f.id==='copy-text')return;clearCopy();if(f.dataset.number){readNumbers(f);return;}if(f.id==='condition'){current().condition=f.value.slice(0,240);save();}});
 document.addEventListener('change',event=>{
- const field=event.target;if(field.id==='copy-text')return;clearCopy();
- if(field.id==='scope'||field.id==='location'){
-  if(field.id==='scope'){if(!APP_CONFIG.student||!['country','state'].includes(field.value))return;draft.scope=field.value;}
-  else{if(field.value!==''&&!listFor(draft.scope).includes(field.value))return;draft.locations[draft.scope]=field.value;if(!Object.hasOwn(draft.cases[draft.scope],field.value))draft.cases[draft.scope][field.value]=freshCase();}
-  sync();save();return;
+ const f=event.target;if(f.id==='copy-text')return;clearCopy();
+ if(f.id==='scope'||f.id==='location'){
+  if(!readNumbers()){f.value=f.id==='scope'?draft.scope:selectedLocation();return;}
+  if(f.id==='scope'){if(!APP_CONFIG.student||!['country','state'].includes(f.value))return;draft.scope=f.value;}
+  else{if(f.value!==''&&!listFor(draft.scope).includes(f.value))return;draft.locations[draft.scope]=f.value;if(!Object.hasOwn(draft.cases[draft.scope],f.value))draft.cases[draft.scope][f.value]=freshCase();}
+  $('earlier-details').open=false;sync();save();return;
  }
- if(field.dataset.number){if(readNumbers(field)&&field.dataset.number==='technology')buildEnergy(field.dataset.side);return;}
- if(field.dataset.picker){const side=field.dataset.picker,tech=byId.get(field.value);if(!tech||!readNumbers())return;const actual=getTechnology(current(),tech);if(side==='revised'&&actual.maxYears!==null&&!fits(current(),tech))return;current()[side==='prior'?'quantities':'revisedQuantities'][tech.id]=1;if(tech.id==='oil'&&Object.values(current().custom.oil).every(value=>value===null))useOilExample();buildEnergy(side);renderResults();save();if(tech.custom){$('custom-'+tech.id+'-mw').focus();}else $(side+'-tech-'+tech.id).focus();return;}
- if(field.dataset.choice&&CHOICES.feasibility.options.some(o=>o.id===field.value)){current().feasibility=field.value;renderChoices();save();}
+ if(f.dataset.number){if(readNumbers(f)&&f.dataset.number==='technology'){buildEnergy(f.dataset.side);if(f.dataset.side==='prior'&&!current().revisionStarted)buildEnergy('revised');}return;}
+ if(f.dataset.picker){const side=f.dataset.picker,t=byId.get(f.value);if(!t||!readNumbers())return;if(side==='revised'){current().revisionStarted=true;if(current().recommendation==='keep')current().recommendation='';}current()[side==='prior'?'quantities':'revisedQuantities'][t.id]=1;
+  if(t.id==='oil'&&Object.values(current().custom.oil).every(v=>v===null)){current().custom.oil={mw:87,cost:146,years:1.67};for(const [key,v]of Object.entries(current().custom.oil))$('custom-oil-'+key).value=v;}
+  updateEnergy(side);const target=t.custom?'custom-'+t.id+'-mw':side+'-tech-'+t.id;if(side==='prior'&&t.custom&&current().revisedQuantities[t.id]>0)$('earlier-details').open=false;$(target).focus();return;
+ }
+ if(f.dataset.choice&&CHOICES.recommendation.options.some(o=>o.id===f.value)){if(!readNumbers())return;current().recommendation=f.value;current().revisionStarted=f.value!=='keep';seedRevision(current());if(f.value==='keep')sync();else renderChoices();save();}
 });
-document.addEventListener('click',event=>{
- const remove=event.target.closest('[data-remove]');if(remove&&readNumbers()){clearCopy();current()[remove.dataset.side==='prior'?'quantities':'revisedQuantities'][remove.dataset.remove]=0;buildEnergy(remove.dataset.side);renderResults();save();$(remove.dataset.side+'-picker').focus();}
- const use=event.target.closest('[data-use-combination]');if(use){const side=use.dataset.useCombination,field=$(side+'-counter'),previous=field.value;field.value='';if(!readNumbers()){field.value=previous;return;}clearCopy();current().override[side]=null;current()[side==='prior'?'entered':'revisedEntered']=true;renderResults();save();}
-});
-$('use-oil-example').addEventListener('click',()=>{clearCopy();useOilExample();});
-$('use-earlier-ai').addEventListener('click',()=>{if(!readNumbers())return;clearCopy();current().revisedAI=clone(current().ai);current().override.revised=current().override.prior;current().revisedEntered=current().entered;sync();save();});
-$('use-earlier').addEventListener('click',()=>{if(!readNumbers())return;clearCopy();for(const tech of technologies)current().revisedQuantities[tech.id]=fits(current(),tech)?current().quantities[tech.id]:0;$('filter-status').textContent='Copied the earlier technologies whose schedules fit the four-year window.';buildEnergy('revised');renderResults();save();});
+document.addEventListener('click',event=>{const remove=event.target.closest('[data-remove]');if(remove&&readNumbers()){clearCopy();if(remove.dataset.side==='revised'){current().revisionStarted=true;if(current().recommendation==='keep')current().recommendation='';}current()[remove.dataset.side==='prior'?'quantities':'revisedQuantities'][remove.dataset.remove]=0;updateEnergy(remove.dataset.side);$(remove.dataset.side+'-picker').focus();}});
+$('use-earlier').addEventListener('click',()=>{if(!readNumbers())return;clearCopy();current().recommendation='';current().revisionStarted=false;seedRevision(current());sync();save();$('earlier-details').open=false;$('copy-earlier-status').textContent='Earlier choices copied. Adjust the revised version below.';$('activity-status').textContent='Earlier choices copied to the revised version.';$('revised-title').focus();});
+$('use-oil-example').addEventListener('click',()=>{for(const [key,value]of Object.entries({mw:87,cost:146,years:1.67}))$('custom-oil-'+key).value=value;clearCopy();readNumbers($('custom-oil-mw'));});
 for(const id of ['copy-summary','copy-summary-bottom'])$(id).addEventListener('click',copySummary);
 $('copy-text').addEventListener('click',event=>event.target.select());
 $('print-button').addEventListener('click',()=>{$('print-report').innerHTML=printHTML();try{window.print();}catch{$('activity-status').textContent='Use your browser’s Print command to save a PDF.';}});
@@ -581,7 +562,7 @@ window.addEventListener('beforeprint',()=>{$('print-report').innerHTML=printHTML
 $('challenge-form').addEventListener('submit',event=>event.preventDefault());
 $('reset-button').addEventListener('click',()=>{$('reset-dialog').showModal();$('cancel-reset').focus();});
 $('cancel-reset').addEventListener('click',()=>{$('reset-dialog').close();$('reset-button').focus();});
-$('confirm-reset').addEventListener('click',()=>{draft.cases[draft.scope][selectedLocation()]=freshCase();sync();save();$('print-report').replaceChildren();$('reset-dialog').close();$('reset-button').focus();});
+$('confirm-reset').addEventListener('click',()=>{draft.cases[draft.scope][selectedLocation()]=freshCase();sync();save();$('earlier-details').open=false;$('print-report').replaceChildren();$('reset-dialog').close();$('reset-button').focus();});
 </script>
 </body>
 </html>
