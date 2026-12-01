@@ -216,6 +216,16 @@
 .active-context{font-size:1.3rem;line-height:1.4;margin:0 0 20px;color:var(--navy)}
 @media(max-width:620px){.paired-settings,.context-switch{grid-template-columns:1fr}.context-switch{gap:8px}.context-switch button{padding:13px 17px}}
 </style>
+<style id="compact-location-controls">
+/* One row selects the assigned locations and activates the recommendation. */
+.location-switch{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 12px;margin:24px 0 0}
+.location-switch select{padding:18px 20px;min-height:66px;font-size:1rem;font-weight:650;border-color:var(--line);border-radius:8px}
+.location-switch select[data-active="true"]{background:var(--navy);border-color:var(--navy);color:#fff}
+.location-switch select option{background:var(--paper);color:var(--ink)}
+.location-switch p{grid-column:1/-1;color:var(--muted);font-size:.9rem;margin:0}
+.location-switch+.draft-line{margin:8px 0 22px}
+@media(max-width:620px){.location-switch{grid-template-columns:1fr}.location-switch select{padding:15px 17px;min-height:60px}}
+</style>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to activity</a>
@@ -225,20 +235,18 @@
     <div class="hero-actions"><button type="button" id="copy-summary">Copy summary of responses</button><button type="button" id="print-button" class="primary">Print / Save PDF</button><button type="button" id="reset-button">Reset this comparison</button></div>
   </header>
   <main id="main">
-    <section class="project-bar setting-bar paired-settings" aria-label="Assigned state and country">
-  <div><label class="field-label" for="assigned-state">Assigned U.S. state</label><select id="assigned-state" data-location-scope="state"></select></div>
-  <div><label class="field-label" for="assigned-country">Assigned country</label><select id="assigned-country" data-location-scope="country"></select></div>
-  <p class="paired-help">Select both. Use the buttons below to work on each recommendation. Copy Summary and Print / Save PDF include both sets of responses.</p>
-</section>
-    <div class="draft-line"><p id="save-status" role="status">Your comparison stays in this browser.</p></div>
+    
+    
     <section class="story-card simple-brief" aria-labelledby="brief-title">
       <div><p class="eyebrow">YOUR CHALLENGE</p><h2 id="brief-title">Reconsider your recommendation</h2><p>Leadership wants AI readiness supported by the end of 2030. Use a four-year planning window for this comparison. Review your earlier choices, make any changes, then decide what you would recommend.</p></div>
       <div class="new-development"><h3>Would a small modular reactor change your advice?</h3><p><strong>For this simulation:</strong> a selected small modular reactor (SMR) design completes demonstration testing and receives U.S. Nuclear Regulatory Commission design certification.</p><p>The course estimate remains <strong>4–7 years</strong>. You can compare an SMR with other options; this hypothetical milestone does not establish that it will be ready within four years.</p></div>
     </section>
-<nav class="context-switch" aria-label="Choose the recommendation to edit">
-  <button type="button" id="edit-state" data-context="state" aria-pressed="false" aria-controls="response-workspace">U.S. state recommendation</button>
-  <button type="button" id="edit-country" data-context="country" aria-pressed="true" aria-controls="response-workspace">Country recommendation</button>
-</nav>
+<section class="location-switch" aria-label="State and country recommendations">
+  <div><label class="sr-only" for="assigned-state">Assigned U.S. state</label><select id="assigned-state" data-location-scope="state" aria-controls="response-workspace" aria-describedby="location-help"></select></div>
+  <div><label class="sr-only" for="assigned-country">Assigned country</label><select id="assigned-country" data-location-scope="country" aria-controls="response-workspace" aria-describedby="location-help"></select></div>
+  <p id="location-help">Use either dropdown to work on that recommendation. Copy Summary and Print / Save PDF include both.</p>
+</section>
+<div class="draft-line"><p id="save-status" role="status">Your comparison stays in this browser.</p></div>
 <section id="response-workspace" aria-labelledby="active-context">
   <h2 id="active-context" class="active-context">Country recommendation</h2>
     <details id="earlier-details" class="explorer-panel earlier-review">
@@ -541,10 +549,10 @@ function energyLines(result){return result.selected.length?result.selected.map((
 function aiLines(p,side,result){return ['AI energy needed: '+((side==='prior'?p.entered:p.revisedEntered)?n(result.demand)+' MW':'Not entered'),'MW basis: '+result.basis,...result.ai.rows.filter(r=>r.count>0).map(r=>r.level.label+': '+n(r.count)+' × '+n(r.mw)+' MW = '+n(r.totalMW)+' MW')];}
 function renderStudentSetting(){
  for(const scope of ['state','country']){
-  const select=$('assigned-'+scope),noun=scope==='state'?'U.S. state':'country';
-  select.innerHTML='<option value="">Choose a '+noun+'</option>'+listFor(scope).map(name=>`<option value="${esc(name)}">${esc(name)}</option>`).join('');
-  select.value=draft.locations[scope];
-  const button=$('edit-'+scope);button.textContent=(scope==='state'?'U.S. state':'Country')+': '+(draft.locations[scope]||'not selected');button.setAttribute('aria-pressed',draft.scope===scope?'true':'false');
+  const select=$('assigned-'+scope),noun=scope==='state'?'U.S. state':'Country';
+  if(!select.children.length)select.innerHTML='<option value="">'+noun+': select '+(scope==='state'?'a state':'a country')+'</option>'+listFor(scope).map(name=>`<option value="${esc(name)}">${esc(noun)}: ${esc(name)}</option>`).join('');
+  if(select.value!==draft.locations[scope])select.value=draft.locations[scope];
+  select.setAttribute('data-active',draft.scope===scope?'true':'false');
  }
  const noun=draft.scope==='state'?'U.S. state':'Country',place=selectedLocation();
  $('active-context').textContent=noun+' recommendation'+(place?' — '+place:' — select your '+(draft.scope==='state'?'state':'country')+' above');
@@ -584,6 +592,12 @@ load();
 $('recommendation-options').innerHTML=CHOICES.recommendation.options.map(o=>`<label class="choice-card" id="card-recommendation-${o.id}" for="recommendation-${o.id}"><input id="recommendation-${o.id}" type="radio" name="recommendation" value="${o.id}" data-choice="recommendation"><span><strong>${esc(o.label)}</strong><small>${esc(o.hint)}</small></span></label>`).join('');
 sync();
 document.addEventListener('input',event=>{const f=event.target;if(f.id==='copy-text')return;clearCopy();if(f.dataset.number){readNumbers(f);return;}if(f.id==='condition'){current().condition=f.value.slice(0,240);save();}});
+document.addEventListener('focusin',event=>{
+ const scope=event.target.dataset.locationScope;
+ if(scope&&scope!==draft.scope&&!setStudentContext(scope)){
+  const invalid=document.querySelector('[aria-invalid="true"]');if(invalid)invalid.focus();
+ }
+});
 document.addEventListener('change',event=>{
  const f=event.target;if(f.id==='copy-text')return;clearCopy();
  if(f.dataset.locationScope){const scope=f.dataset.locationScope;if(!setStudentContext(scope,f.value))f.value=draft.locations[scope];return;}
@@ -594,7 +608,7 @@ document.addEventListener('change',event=>{
  }
  if(f.dataset.choice&&CHOICES.recommendation.options.some(o=>o.id===f.value)){if(!readNumbers())return;current().recommendation=f.value;current().revisionStarted=f.value!=='keep';seedRevision(current());if(f.value==='keep')sync();else renderChoices();save();}
 });
-document.addEventListener('click',event=>{const context=event.target.closest('[data-context]');if(context){setStudentContext(context.dataset.context);return;}const remove=event.target.closest('[data-remove]');if(remove&&readNumbers()){clearCopy();if(remove.dataset.side==='revised'){current().revisionStarted=true;if(current().recommendation==='keep')current().recommendation='';}current()[remove.dataset.side==='prior'?'quantities':'revisedQuantities'][remove.dataset.remove]=0;updateEnergy(remove.dataset.side);$(remove.dataset.side+'-picker').focus();}});
+document.addEventListener('click',event=>{const remove=event.target.closest('[data-remove]');if(remove&&readNumbers()){clearCopy();if(remove.dataset.side==='revised'){current().revisionStarted=true;if(current().recommendation==='keep')current().recommendation='';}current()[remove.dataset.side==='prior'?'quantities':'revisedQuantities'][remove.dataset.remove]=0;updateEnergy(remove.dataset.side);$(remove.dataset.side+'-picker').focus();}});
 $('use-earlier').addEventListener('click',()=>{if(!readNumbers())return;clearCopy();current().recommendation='';current().revisionStarted=false;seedRevision(current());sync();save();$('earlier-details').open=false;$('copy-earlier-status').textContent='Earlier choices copied. Adjust the revised version below.';$('activity-status').textContent='Earlier choices copied to the revised version.';$('revised-title').focus();});
 $('use-oil-example').addEventListener('click',()=>{for(const [key,value]of Object.entries({mw:87,cost:146,years:1.67}))$('custom-oil-'+key).value=value;clearCopy();readNumbers($('custom-oil-mw'));});
 for(const id of ['copy-summary','copy-summary-bottom'])$(id).addEventListener('click',copySummary);
