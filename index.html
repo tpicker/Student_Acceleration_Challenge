@@ -186,7 +186,7 @@
 <div class="screen-only">
   <div class="container">
     <section class="hero" aria-labelledby="app-title">
-      <div><p class="eyebrow">THE BRIEF HAS CHANGED</p><h1 id="app-title">The 2030 Acceleration Challenge</h1><p class="target-date">The new target is December 31, 2030</p><p class="intro">How much AI readiness can you support—and how quickly?</p><p class="window-note">Imagine it is January 2027. Compare your earlier choices with the four-year target.</p></div>
+      <div><p class="eyebrow">THE BRIEF HAS CHANGED</p><h1 id="app-title">The 2030 Acceleration Challenge</h1><p class="target-date">The new target is December 31, 2030</p><p class="intro">How much AI readiness can you support—and how quickly?</p><p class="window-note">Compare your earlier choices with the four-year target.</p></div>
       <div class="hero-actions"><button type="button" id="copy-summary">Copy summary of responses</button><button type="button" id="print-button" class="primary">Print / Save PDF</button><button type="button" id="reset-button">Reset this comparison</button></div>
     </section>
     <main id="main">
@@ -194,7 +194,7 @@
       <div class="draft-line"><p id="save-status" role="status">Your comparison stays in this browser.</p></div>
       <div class="challenge-story">
           <section class="story-card" aria-labelledby="new-brief-title"><p class="eyebrow">THE BRIEF HAS CHANGED</p><h2 id="new-brief-title">Can readiness move faster?</h2><p>New leadership wants your recommended level of AI readiness supported by the end of 2030. Consider the energy, water, infrastructure, workforce, and public support needed to make that credible.</p><p>You can keep your direction, adjust the scale or pace, revisit the energy mix, or combine changes. Use your scenario and the tools for your assigned setting to decide.</p><p class="story-emphasis">Your role is to recommend a credible path for AI readiness in your assigned setting. Your evidence may show that the target needs more time.</p></section>
-          <section class="story-card" aria-labelledby="energy-update-title"><p class="eyebrow">A NEW OPTION ENTERS THE DISCUSSION</p><h2 id="energy-update-title">Would a small modular reactor change your advice?</h2><p><strong>For this simulation:</strong> in 2027, a selected small modular reactor (SMR) design completes demonstration testing and receives U.S. Nuclear Regulatory Commission design certification.</p><p>A small modular reactor is a nuclear energy option. Consider whether this hypothetical milestone helps with the 2030 target, belongs in a later recommendation, or does not fit your energy mix.</p></section>
+          <section class="story-card" aria-labelledby="energy-update-title"><p class="eyebrow">A NEW OPTION ENTERS THE DISCUSSION</p><h2 id="energy-update-title">Would a small modular reactor change your advice?</h2><p><strong>For this simulation:</strong> a selected small modular reactor (SMR) design completes demonstration testing and receives U.S. Nuclear Regulatory Commission design certification.</p><p>A small modular reactor is a nuclear energy option. Consider whether this hypothetical milestone helps with the 2030 target, belongs in a later recommendation, or does not fit your energy mix.</p></section>
         </div>
       <p id="input-errors" class="input-errors" role="status" hidden></p>
       <div class="comparison-dashboard">
@@ -538,7 +538,7 @@ function aiLines(plan,side,result){const entered=side==='prior'?plan.entered:pla
  ...result.ai.rows.filter(r=>r.count>0).map(r=>r.level.label+': '+n(r.count)+' × '+n(r.mw)+' MW = '+n(r.totalMW)+' MW')];}
 function responseSummaryText(){
  const plan=current(),prior=calculate(plan,'prior'),revised=calculate(plan,'revised');
- const lines=['THE 2030 ACCELERATION CHALLENGE — SUMMARY OF RESPONSES',APP_CONFIG.student?'Student version':'Country version',locationLabel()+': '+(selectedLocation()||'Not selected'),'Status: '+(complete()?'Recommendation for review':'Draft responses'),'New target: December 31, 2030','Simulation start: January 2027'];
+ const lines=['THE 2030 ACCELERATION CHALLENGE — SUMMARY OF RESPONSES',APP_CONFIG.student?'Student version':'Country version',locationLabel()+': '+(selectedLocation()||'Not selected'),'Status: '+(complete()?'Recommendation for review':'Draft responses'),'New target: December 31, 2030'];
  if(errors.length)lines.push('INVALID EDITS EXCLUDED — last valid values used.',...errors);
  lines.push('','PROPOSED AI READINESS',...aiLines(plan,'prior',prior),...energyLines(prior),...resultLines(prior),'','NEWLY REVISED FOR 2030',...aiLines(plan,'revised',revised),...energyLines(revised),...resultLines(revised),$('energy-timing').textContent,$('ai-timing').textContent);
  if(plan.records.schedule||plan.records.cost)lines.push('','EARLIER SAVED RECORDS (unchanged text, separate from calculated estimates)','Schedule: '+(plan.records.schedule||'Not recorded'),'Cost: '+(plan.records.cost||'Not recorded'));
